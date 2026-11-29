@@ -1,0 +1,27 @@
+"outcome","label","scale","k_adjustable","k_targeted","Q_between","df","p_subgroup_diff","p_subgroup_diff_FE","p_subgroup_diff_RE"
+"energy_intake_kcal_kg_d","Energy intake (kcal/kg/day)","MD",3,7,1.32946409227506,1,0.248900578691629,0.165096213109928,0.451868766822734
+"hc_z_change","Change in head circumference z-score","MD",0,3,NA,NA,NA,NA,NA
+"length_z_change","Change in length z-score","MD",0,3,NA,NA,NA,NA,NA
+"protein_intake_g_kg_d","Protein intake (g/kg/day)","MD",2,7,1.74250107622509,1,0.186822235642284,0.00014892629910484,0.434624977297339
+"weight_z_change","Change in weight z-score","MD",0,4,NA,NA,NA,NA,NA
+"late_onset_sepsis","Late-onset sepsis","RR",1,4,NA,NA,NA,0.907865412663608,0.907865412663608
+"nec","Necrotising enterocolitis","RR",2,6,NA,NA,NA,0.970979643989625,0.970979643989625
+"weight_gain_g_d","Weight gain (g/day)","MD",3,2,1.13753862219899,1,0.286173030413478,0.439942776556942,0.383644569909805
+"weight_gain_velocity_g_kg_d","Weight gain velocity (g/kg/day)","MD",4,6,0.541839403715027,1,0.461671416102126,0.0210042764502914,0.452209739171654
+"bpd","Bronchopulmonary dysplasia","RR",0,5,NA,NA,NA,NA,NA
+"cerebellar_volume_ml","Cerebellar volume (mL)","MD",0,1,NA,NA,NA,NA,NA
+"fat_free_mass_z","Fat-free mass z-score","MD",0,1,NA,NA,NA,NA,NA
+"fat_mass_z","Fat mass z-score","MD",0,1,NA,NA,NA,NA,NA
+"ivh_severe","Intraventricular haemorrhage grade 3-4","RR",0,2,NA,NA,NA,NA,NA
+"length_of_stay","Length of hospital stay (days)","MD",0,3,NA,NA,NA,NA,NA
+"percent_body_fat_z","Body fat percentage z-score","MD",0,1,NA,NA,NA,NA,NA
+"rop","Retinopathy of prematurity","RR",0,4,NA,NA,NA,NA,NA
+"total_brain_volume_ml","Total brain volume (mL)","MD",0,1,NA,NA,NA,NA,NA
+"mortality","All-cause mortality before discharge","RR",0,5,NA,NA,NA,NA,NA
+"feeding_intolerance","Feeding intolerance","RR",1,2,0.243175442605344,1,0.621921991353579,0.637702686146685,0.661436847758138
+"fat_free_mass_g","Fat-free mass (g)","MD",0,3,NA,NA,NA,NA,NA
+"fat_mass_g","Fat mass (g)","MD",0,3,NA,NA,NA,NA,NA
+"percent_body_fat","Body fat (%)","MD",0,3,NA,NA,NA,NA,NA
+"bayley_cognitive","Bayley-III cognitive composite","MD",0,2,NA,NA,NA,NA,NA
+"bayley_language","Bayley-III language composite","MD",0,2,NA,NA,NA,NA,NA
+"bayley_motor","Bayley-III motor composite","MD",0,2,NA,NA,NA,NA,NA
