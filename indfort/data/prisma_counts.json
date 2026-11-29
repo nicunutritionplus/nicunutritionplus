@@ -1,0 +1,31 @@
+{
+ "search_date": "2026-09-22",
+ "records_identified": {
+  "PubMed_MEDLINE": 311,
+  "EuropePMC": 93,
+  "ClinicalTrials_gov": 34,
+  "citation_chasing": 4,
+  "supplied_by_user": 3
+ },
+ "records_identified_total": 445,
+ "duplicate_records_removed": 118,
+ "records_after_deduplication": 327,
+ "records_screened_title_abstract": 327,
+ "records_excluded_title_abstract": 297,
+ "reports_sought_for_retrieval": 30,
+ "reports_not_retrieved": 3,
+ "reports_assessed_for_eligibility": 27,
+ "studies_assessed_for_eligibility": 23,
+ "studies_included": 14,
+ "studies_excluded_with_reasons": 7,
+ "exclusion_reasons": {
+  "not randomised (historical or concurrent cohort)": 3,
+  "no standard-fortification comparator arm": 3,
+  "mixed / non-preterm cohort": 1
+ },
+ "studies_awaiting_classification": 2,
+ "awaiting_classification_reason": "conference abstract only; no full report retrievable (Tiew 2017, Ahuja 2022)",
+ "ongoing_studies": 0,
+ "note": "Study-level counts. The 23 studies assessed for eligibility are represented by 27 retrieved reports plus 3 records for which no full report could be obtained; Bulut 2020 was excluded on the abstract, and Tiew 2017 and Ahuja 2022 are awaiting classification. Three records were supplied by the user after the electronic searches: the Gebauer trial as a conference poster and then as its full publication (Nutrients 2026;18:3241), which together represent one newly included study, and Cormack et al. 2026, a systematic review excluded at screening as not a randomised trial but used for citation chasing and for the comparison with other reviews. A supplement to Belfort 2026 was also supplied and is an additional report of an already included study, so it does not change the report count.",
+ "awaiting_classification_note": "Both were obtained and included by Cormack et al. 2026, whose characteristics table confirms they are eligible randomised trials; the reports themselves remain unavailable to this review, so no data were extracted from them."
+}

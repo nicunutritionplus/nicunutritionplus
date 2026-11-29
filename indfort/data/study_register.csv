@@ -1,0 +1,32 @@
+study_id,report_year,country,strategy,pmid,doi,role,fulltext_file,fulltext_available
+Moro 1995,1995,Italy,adjustable (SUN),7714681.0,10.1097/00005176-199502000-00005,primary,JPGN_20_162-172.pdf,True
+Arslanoglu 2006,2006,Italy,adjustable (BUN),16885989.0,10.1038/sj.jp.7211571,primary,JPerinatol_26_614-621.pdf,True
+Alan 2013,2013,Turkey,adjustable (BUN),24035039.0,10.1016/j.earlhumdev.2013.08.015,excluded: not randomised (historical control cohort),EarlyHumDev_89_1017-1023.pdf,True
+Hair 2014,2014,USA,"targeted (energy, cream)",25130571.0,10.1016/j.jpeds.2014.07.005,primary,JPediatr_165_915-920.pdf,True
+Morlacchi 2016,2016,Italy,targeted,27370649.0,10.1186/s12967-016-0957-y,excluded: non-randomised,10.1186_s12967-016-0957-y.pdf,True
+Maas 2017,2017,Germany,"targeted (milk analysis, 3-arm)",27893064.0,10.1001/jamapediatrics.2016.3459,primary,JAMAPediatr_171_16-22.pdf,True
+Tiew 2017,2017,Malaysia,targeted,,,primary (abstract only),,False
+Maas 2017,2018,Germany,targeted (calculated protein),29739389.0,10.1186/s12887-018-1136-5,secondary (superseded by primary for extraction),10.1186_s12887-018-1136-5.pdf,True
+Agakidou 2019,2019,Greece,targeted (protein),31847328.0,10.3390/nu11123056,primary,10.3390_nu11123056.txt,True
+Kadioglu Simsek 2019,2019,Turkey,3-arm: adjustable + targeted,30484683.0,10.1089/bfm.2018.0093,primary,BreastfeedMed_14_63-68.pdf,True
+Brion 2020,2020,USA,"adjustable + targeted, no standard arm",32071367.0,10.1038/s41372-020-0609-1,excluded: no standard-fortification comparator,JPerinatol_40_655-665.pdf,True
+Bulut 2020,2020,Turkey,targeted vs adjustable,31025438.0,10.1002/ncp.10307,excluded: no standard arm,,False
+Parat 2020,2020,USA,targeted (protein),32326177.0,10.3390/nu12041156,primary,10.3390_nu12041156.txt,True
+Quan 2020,2020,China,individualized (protein+BUN),31268194.0,10.1002/ncp.10366,primary,NutrClinPract_35_680-688.pdf,True
+Nourish 2026,2021,USA,targeted (protein+fat),33836708.0,10.1186/s12887-021-02635-x,protocol,10.1186_s12887-021-02635-x.pdf,True
+Rochow 2021,2021,Canada,targeted (P/C/F),32446787.0,10.1016/j.clnu.2020.04.031,primary,ClinNutr_40_54-63.pdf,True
+Ahuja 2022,2022,India,targeted,,,primary,,False
+Olhager 2022,2022,Sweden,targeted (milk analysis),34098845.0,10.1080/14767058.2021.1914575,primary,JMFNM_35_6403-6410.pdf,True
+Brion 2020,2023,USA,"adjustable + targeted, no standard arm",36473929.0,10.1038/s41372-022-01572-6,excluded: no standard-fortification comparator (follow-up),JPerinatol_43_81-85.pdf,True
+Kaya 2023,2023,Greece,targeted,36986263.0,10.3390/nu15061533,excluded: mixed cohort,10.3390_nu15061533.txt,True
+Rigourd 2023,2023,France,adjustable,36598567.0,10.1007/s00431-022-04775-3,excluded: cohort,10.1007_s00431-022-04775-3.pdf,True
+Seliga-Siwecka 2023,2023,Poland,targeted (P/C/F),36771325.0,10.3390/nu15030619,primary,10.3390_nu15030619.txt,True
+Brion 2020,2024,USA,"adjustable + targeted, no standard arm",37964083.0,10.1038/s41372-023-01821-2,excluded: no standard-fortification comparator (follow-up),JPerinatol_44_78-86.pdf,True
+Fortin 2024,2024,Spain,adjusted vs targeted,39275220.0,10.3390/nu16172904,excluded: no standard arm,10.3390_nu16172904.txt,True
+Khorana 2024,2024,Thailand,adjustable (BUN),38488058.0,10.1089/bfm.2024.0001,primary,BreastfeedMed_19_387-393.pdf,True
+Quan 2020,2025,China,individualized (protein+BUN),41572973.0,10.3389/fnut.2025.1669809,follow-up (superseded by primary for extraction),10.3389_fnut.2025.1669809.pdf,True
+Rochow 2021,2025,Canada,targeted (P/C/F),40507033.0,10.3390/nu17111764,follow-up (sole source for BSID-III at 18 months; superseded by the primary report for in-hospital outcomes),10.3390_nu17111764.pdf,True
+Nourish 2026,2026,USA,targeted (protein+fat),42734908.0,10.1001/jamapediatrics.2026.4220,primary,10.1001_jamapediatrics.2026.4220.txt,True
+Gebauer 2026,2025,Germany,targeted,,,"additional report (conference poster; sole source for NEC, ROP and IVH)",AbstractFortification.pdf,True
+Nourish 2026,2026,USA,targeted,,10.1001/jamapediatrics.2026.4220,supplementary material (superseded by primary for extraction),poi260058supp2_prod_1787848972.14665.pdf,True
+Gebauer 2026,2026,Germany,targeted,,10.3390/nu18193241,primary,nutrients-18-03241.pdf,True
