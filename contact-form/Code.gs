@@ -1,47 +1,28 @@
-/**
- * NICU Nutrition Plus: "Stay in touch" form → Google Sheet
- *
- * The form on the homepage (index.html, section id="newsletter") sends each submission here,
- * and this script adds it as a row to the "Contacts" tab of the Google Sheet it belongs to.
- *
- * ONE-TIME SETUP (about 10 minutes)
- *  1. Open Google Sheets while signed in to the account that should own the contacts, and create
- *     a blank spreadsheet (for example "NICU Nutrition Plus contacts").
- *  2. In that sheet: Extensions → Apps Script. Delete the sample code, paste this whole file,
- *     and click Save.
- *  3. Click Deploy → New deployment. Next to "Select type" click the gear icon and choose Web app.
- *       Description:      Contact form
- *       Execute as:       Me
- *       Who has access:   Anyone        (needed so website visitors can submit the form)
- *     Click Deploy, then Authorize access and choose your account. Google warns that it
- *     "hasn't verified this app" because you wrote it yourself: click Advanced, then
- *     "Go to … (unsafe)", then Allow. The script can only reach this one spreadsheet.
- *  4. Copy the Web app URL (it ends in /exec). Open it in a browser tab: you should see
- *     {"ok":true,"service":"NICU Nutrition Plus contact form"}.
- *  5. Put that URL in index.html, in data-endpoint="" on the <form id="contact-form"> line.
- *
- * GET AN EMAIL FOR EACH NEW CONTACT (optional)
- *  In the sheet: Tools → Notification settings → Edit notifications →
- *  "Any changes are made" + "Email – right away".
- *
- * CHANGING THIS SCRIPT LATER
- *  Save, then Deploy → Manage deployments → pencil icon → Version: New version → Deploy.
- *  This keeps the same URL. ("New deployment" would create a new URL that the website doesn't know.)
- */
+// NICU Nutrition Plus contact form: adds each website submission as a row on the "Contacts" tab.
+//
+// SETUP (once): in your Google Sheet open Extensions > Apps Script, delete everything there,
+// paste this whole file, and Save. Then Deploy > New deployment > gear icon > Web app,
+// Execute as: Me, Who has access: Anyone > Deploy > Authorize access. If Google says it
+// "hasn't verified this app", click Advanced > Go to (project name) > Allow.
+// Copy the Web app URL (ends in /exec) into data-endpoint="" on <form id="contact-form"> in index.html.
+//
+// LATER CHANGES: Save, then Deploy > Manage deployments > pencil icon > Version: New version > Deploy
+// (this keeps the same URL).
 
-const SHEET_NAME = 'Contacts';
-const HEADERS = ['Submitted', 'Name', 'Email', 'Institution', 'Role', 'Message', 'Research summary emails', 'Language'];
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+var SHEET_NAME = 'Contacts';
+var HEADERS = ['Submitted', 'Name', 'Email', 'Institution', 'Role', 'Message', 'Research summary emails', 'Language'];
+var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function doPost(e) {
-  const p = (e && e.parameter) || {};
-  if (p.website) return json({ ok: true });  // hidden field that only spam bots fill in: ignore quietly
+  var p = (e && e.parameter) || {};
+  // Hidden field that only spam bots fill in: ignore quietly.
+  if (p.website) return json({ ok: true });
 
-  const name = clean(p.name, 200);
-  const email = clean(p.email, 254);
+  var name = clean(p.name, 200);
+  var email = clean(p.email, 254);
   if (!name || !EMAIL_RE.test(email)) return json({ ok: false, error: 'invalid' });
 
-  const lock = LockService.getScriptLock();
+  var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     getSheet().appendRow([
@@ -52,7 +33,7 @@ function doPost(e) {
       clean(p.role, 100),
       clean(p.message, 2000),
       p.updates === 'yes' ? 'Yes' : 'No',
-      p.lang === 'es' ? 'ES' : 'EN',
+      p.lang === 'es' ? 'ES' : 'EN'
     ]);
   } finally {
     lock.releaseLock();
@@ -66,8 +47,8 @@ function doGet() {
 }
 
 function getSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
@@ -76,9 +57,9 @@ function getSheet() {
   return sheet;
 }
 
-// Trims and shortens a value, and stops text that starts with = + - @ from being run as a formula.
+// Trims and shortens a value, and stops text starting with = + - @ from becoming a formula.
 function clean(value, maxLength) {
-  let s = String(value == null ? '' : value).trim().slice(0, maxLength);
+  var s = String(value == null ? '' : value).trim().slice(0, maxLength);
   if (/^[=+\-@]/.test(s)) s = "'" + s;
   return s;
 }
