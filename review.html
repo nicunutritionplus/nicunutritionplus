@@ -6,22 +6,45 @@
 <title>Hierarchical, ordinal and ranked composite outcomes — a scoping review</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* NICU Nutrition Plus branding, matching the research summaries (assets/css/research-summary-brand.css):
+     the homepage palette in light and dark, Fraunces headings, Figtree text, the logo bar and the plum masthead.
+     The clinician (blue) and family (terracotta) colours stay because the figures use them. */
   :root{
-    --paper: #f6f7f9;
-    --panel: #ffffff;
-    --panel-tint: #eef1f5;
-    --ink: #1c2430;
-    --ink-soft: #4a5568;
-    --line: #dde1e7;
+    --bg: #FAF7FD;
+    --panel: #FFFFFF;
+    --panel-tint: #EFE4FA;
+    --ink: #241633;
+    --ink-soft: #5B4E70;
+    --line: #E3D6F2;
+    --accent: #5B2E8C;        /* plum */
+    --accent-ink: #3D1D63;    /* plum-deep */
+    --accent-tint: #EFE4FA;   /* plum-tint */
+    --sun: #E8965A;
+    --sun-soft: #FBEADB;
     --clinician: #3b5d7c;
-    --clinician-soft: #cfdaE6;
+    --clinician-soft: #cfdae6;
     --family: #b5502e;
     --family-soft: #f0d9cd;
-    --gold: #9a7b3f;
-    --radius: 3px;
+    --radius: 12px;
     --maxw: 760px;
+    --shellw: 1180px;
+    --font-body: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #170D26; --panel: #241536; --panel-tint: #2A1B42; --ink: #F3ECFA; --ink-soft: #C1AFDA; --line: #3B2856;
+      --accent: #B48CE0; --accent-ink: #D8C2F5; --accent-tint: #2A1B42; --sun: #F0A868; --sun-soft: #3A2A22;
+      --clinician: #8FB3D6; --clinician-soft: #24364A; --family: #E59A78; --family-soft: #4A2A1F;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #170D26; --panel: #241536; --panel-tint: #2A1B42; --ink: #F3ECFA; --ink-soft: #C1AFDA; --line: #3B2856;
+    --accent: #B48CE0; --accent-ink: #D8C2F5; --accent-tint: #2A1B42; --sun: #F0A868; --sun-soft: #3A2A22;
+    --clinician: #8FB3D6; --clinician-soft: #24364A; --family: #E59A78; --family-soft: #4A2A1F;
   }
 
   *{ box-sizing: border-box; }
@@ -30,27 +53,69 @@
 
   body{
     margin:0;
-    background: var(--paper);
+    background: var(--bg);
     color: var(--ink);
-    font-family: "Source Serif 4", Georgia, serif;
+    font-family: var(--font-body);
     font-size: 17px;
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
 
-  ::selection{ background: var(--family-soft); }
+  ::selection{ background: var(--accent-tint); }
 
-  a{ color: var(--clinician); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-  a:hover{ color: var(--family); }
+  a{ color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover{ color: var(--accent-ink); }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  .sans{ font-family: "IBM Plex Sans", sans-serif; }
-  .mono{ font-family: "IBM Plex Mono", monospace; }
+  .sans{ font-family: var(--font-body); }
+  .mono{ font-family: var(--font-mono); }
+
+  .skip-link{ position: absolute; left: -9999px; top: 0; }
+  .skip-link:focus{ left: 1rem; top: 1rem; z-index: 10; background: var(--panel); color: var(--accent); padding: 0.5rem 0.9rem; border-radius: 8px; }
+
+  /* ---------- Brand bar, as on the homepage and the research summaries ---------- */
+  .brandbar{ background: var(--bg); border-bottom: 1px solid var(--line); }
+  .brandbar .bar{
+    max-width: var(--shellw); margin: 0 auto; padding: 0.7rem 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .brandbar .brand{ display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .brandbar .brand img{ height: 32px; width: auto; }
+  .brandbar .brand span{ font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; color: var(--ink); white-space: nowrap; }
+  .brandbar .back{
+    font-weight: 700; font-size: 0.86rem; text-decoration: none; color: var(--accent);
+    border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.9rem; white-space: nowrap;
+  }
+  .brandbar .back:hover{ background: var(--accent-tint); }
+
+  /* ---------- Masthead: the homepage's plum band with the plum-to-orange strip ---------- */
+  .masthead{
+    position: relative; color: #fff;
+    background:
+      radial-gradient(55% 80% at 90% 0%, color-mix(in srgb, #E8965A 40%, transparent) 0%, transparent 70%),
+      linear-gradient(135deg, #5B2E8C, #3D1D63);
+    padding: 3.2rem 0 2.8rem;
+  }
+  .masthead::after{
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+    background: linear-gradient(90deg, #5B2E8C, #E8965A);
+  }
+  .masthead .mh{ max-width: var(--shellw); margin: 0 auto; padding: 0 32px; }
+  .masthead .kicker{
+    font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #F6C9A5; margin: 0 0 1rem;
+  }
+  .masthead h1.title{
+    font-family: var(--font-display); font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem); font-weight: 600;
+    line-height: 1.12; letter-spacing: -0.005em; margin: 0 0 1rem; max-width: 36ch; color: #fff;
+  }
+  .masthead .dek{ font-size: 1.02rem; line-height: 1.6; color: #E7DAF5; margin: 0; max-width: 72ch; }
 
   /* ---------- Layout shell ---------- */
   .shell{
     display: grid;
     grid-template-columns: 220px minmax(0,1fr);
-    max-width: 1180px;
+    max-width: var(--shellw);
     margin: 0 auto;
     align-items: start;
   }
@@ -60,18 +125,17 @@
     top: 0;
     height: 100vh;
     overflow-y: auto;
-    padding: 48px 20px 48px 32px;
-    font-family: "IBM Plex Sans", sans-serif;
-    font-size: 13px;
+    padding: 40px 20px 48px 32px;
+    font-size: 13.5px;
     border-right: 1px solid var(--line);
   }
   nav.toc .toc-label{
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 10.5px;
-    color: var(--ink-soft);
+    letter-spacing: 0.14em;
+    font-size: 11px;
+    color: var(--accent);
     margin-bottom: 14px;
-    font-weight: 600;
+    font-weight: 700;
   }
   nav.toc ol{
     list-style: none;
@@ -91,52 +155,24 @@
   }
   nav.toc a:hover, nav.toc a.active{
     color: var(--ink);
-    border-left-color: var(--family);
+    border-left-color: var(--sun);
   }
-  nav.toc .toc-sub{ margin-left: 4px; font-size: 12.3px; opacity: 0.9; }
+  nav.toc .toc-sub{ margin-left: 4px; font-size: 12.8px; opacity: 0.9; }
   nav.toc .divider{ height: 1px; background: var(--line); margin: 18px 0; }
 
-  main{ padding: 48px 56px 90px 56px; min-width: 0; }
+  main{ padding: 40px 56px 90px 56px; min-width: 0; }
 
   @media (max-width: 900px){
     .shell{ grid-template-columns: 1fr; }
     nav.toc{ position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 24px 20px; }
     main{ padding: 32px 22px 70px 22px; }
+    .brandbar .bar, .masthead .mh{ padding-left: 20px; padding-right: 20px; }
+  }
+  @media (max-width: 560px){
+    .brandbar .brand span{ display: none; }
   }
 
   .wrap{ max-width: var(--maxw); margin: 0 auto; }
-
-  /* ---------- Header / masthead ---------- */
-  .masthead{ max-width: var(--maxw); margin: 0 auto 8px auto; }
-  .kicker{
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--family);
-    display:flex;
-    align-items:center;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-  .kicker .rule{ flex:1; height:1px; background: linear-gradient(to right, var(--family), var(--line) 60%); }
-
-  h1.title{
-    font-size: 2.15rem;
-    line-height: 1.22;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin: 0 0 18px 0;
-  }
-
-  .standard-note{
-    font-family: "IBM Plex Sans", sans-serif;
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    border-left: 2px solid var(--clinician);
-    padding-left: 14px;
-    margin: 0 0 40px 0;
-  }
 
   /* ---------- Stat strip (signature element) ---------- */
   .statline{
@@ -144,18 +180,20 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 0;
     margin: 0 0 46px 0;
-    border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
+    border-top: 2px solid var(--accent);
+    border-bottom: 1px solid var(--line);
   }
   .stat{
     padding: 18px 14px 16px 0;
     border-right: 1px solid var(--line);
   }
+  .stat + .stat{ padding-left: 14px; }
   .stat:last-child{ border-right: none; }
   .stat .num{
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 1.9rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
     font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
     line-height: 1;
     display:block;
     margin-bottom: 8px;
@@ -163,14 +201,17 @@
   .stat.c .num{ color: var(--clinician); }
   .stat.f .num{ color: var(--family); }
   .stat .lbl{
-    font-family: "IBM Plex Sans", sans-serif;
-    font-size: 12px;
+    display: block;
+    font-size: 12.5px;
     color: var(--ink-soft);
-    line-height: 1.4;
+    line-height: 1.45;
   }
   @media (max-width: 620px){
     .statline{ grid-template-columns: repeat(2, 1fr); }
     .stat{ padding-right: 12px; }
+    .stat:nth-child(odd){ padding-left: 0; }
+    .stat:nth-child(2){ border-right: none; }
+    .stat:nth-child(-n+2){ border-bottom: 1px solid var(--line); }
   }
 
   /* ---------- Abstract ---------- */
@@ -182,12 +223,11 @@
     margin: 0 0 50px 0;
   }
   .abstract-label{
-    font-family: "IBM Plex Sans", sans-serif;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ink-soft);
+    color: var(--accent);
     margin-bottom: 14px;
   }
   .abstract p{ margin: 0 0 14px 0; }
@@ -197,32 +237,35 @@
   /* ---------- Section structure ---------- */
   section{ margin: 0 0 58px 0; scroll-margin-top: 24px; }
   section h2{
-    font-size: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
     font-weight: 600;
+    letter-spacing: -0.005em;
     margin: 0 0 22px 0;
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--sun-soft);
     display: flex;
     align-items: baseline;
     gap: 12px;
   }
   section h2 .secnum{
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-body);
     font-size: 1rem;
-    color: var(--family);
-    font-weight: 600;
+    color: var(--accent);
+    font-weight: 700;
   }
   h3{
-    font-size: 1.12rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
     font-weight: 600;
+    color: var(--accent);
     margin: 34px 0 14px 0;
   }
   h4{
-    font-family: "IBM Plex Sans", sans-serif;
     font-size: 0.98rem;
-    font-weight: 600;
+    font-weight: 700;
     margin: 22px 0 8px 0;
-    color: var(--ink);
+    color: var(--accent-ink);
   }
   p{ margin: 0 0 16px 0; }
   ol.qs{ padding-left: 22px; margin: 0 0 16px 0; }
@@ -239,26 +282,24 @@
     border-radius: var(--radius);
   }
   figcaption{
-    font-family: "IBM Plex Sans", sans-serif;
     font-size: 13px;
     color: var(--ink-soft);
     margin-top: 10px;
     line-height: 1.55;
   }
-  figcaption b{ color: var(--ink); font-weight: 600; }
+  figcaption b{ color: var(--ink); font-weight: 700; }
 
   /* ---------- Tables ---------- */
   .tablewrap{ overflow-x: auto; margin: 22px 0 30px 0; }
   table{
     width: 100%;
     border-collapse: collapse;
-    font-family: "IBM Plex Sans", sans-serif;
-    font-size: 13.6px;
+    font-size: 13.8px;
+    background: var(--panel);
   }
   caption{
     caption-side: top;
     text-align: left;
-    font-family: "IBM Plex Sans", sans-serif;
     font-size: 13px;
     color: var(--ink-soft);
     margin-bottom: 10px;
@@ -266,10 +307,11 @@
   caption b{ color: var(--ink); }
   th{
     text-align: left;
-    font-weight: 600;
+    font-weight: 700;
     padding: 9px 14px;
     background: var(--panel-tint);
-    border-bottom: 1px solid var(--ink);
+    color: var(--accent-ink);
+    border-bottom: 1px solid var(--line);
     white-space: nowrap;
   }
   td{
@@ -277,40 +319,40 @@
     border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
-  tr:last-child td{ border-bottom: 1px solid var(--ink); }
-  td.num, th.num{ font-family: "IBM Plex Mono", monospace; text-align: right; white-space: nowrap; }
+  tbody tr:hover{ background: color-mix(in srgb, var(--accent-tint) 45%, transparent); }
+  td.num, th.num{ font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 
+  /* Tag colours are fixed (not themed) so they read the same in light and dark. */
   .tag{
     display:inline-block;
-    font-family:"IBM Plex Mono", monospace;
     font-size: 11.5px;
-    padding: 1px 7px;
+    font-weight: 600;
+    padding: 1px 8px;
     border-radius: 10px;
     line-height: 1.6;
     white-space: nowrap;
   }
-  .tag.fam-only{ background: var(--family-soft); color: #7a3018; }
+  .tag.fam-only{ background: #f0d9cd; color: #7a3018; }
   .tag.fam-higher{ background: #f4e3c9; color: #8a5a10; }
-  .tag.fam-lower{ background: var(--clinician-soft); color: var(--clinician); }
+  .tag.fam-lower{ background: #cfdae6; color: #3b5d7c; }
   .tag.reframe{ background: #e6dcf0; color: #6b3f96; }
-  .tag.concordant{ background: #e6e9ee; color: var(--ink-soft); }
-  .tag.clin-higher{ background: var(--clinician-soft); color: var(--clinician); }
+  .tag.concordant{ background: #e6e9ee; color: #4a5568; }
+  .tag.clin-higher{ background: #cfdae6; color: #3b5d7c; }
 
   /* ---------- Callouts ---------- */
   .callout{
     background: var(--panel);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--family);
-    border-radius: var(--radius);
+    border-left: 4px solid var(--family);
+    border-radius: 0 var(--radius) var(--radius) 0;
     padding: 18px 22px;
     margin: 24px 0;
-    font-size: 15.5px;
+    font-size: 16px;
   }
   .callout.blue{ border-left-color: var(--clinician); }
   .callout p:last-child{ margin-bottom: 0; }
   .callout .clabel{
-    font-family:"IBM Plex Sans", sans-serif;
-    font-weight:600;
+    font-weight: 700;
     font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -322,17 +364,17 @@
   blockquote{
     margin: 0 0 18px 0;
     padding-left: 18px;
-    border-left: 2px solid var(--line);
+    border-left: 3px solid var(--sun);
     color: var(--ink-soft);
     font-style: italic;
   }
 
   code{
-    font-family: "IBM Plex Mono", monospace;
+    font-family: var(--font-mono);
     background: var(--panel-tint);
     padding: 1px 5px;
-    border-radius: 3px;
-    font-size: 0.88em;
+    border-radius: 4px;
+    font-size: 0.85em;
   }
 
   hr.sep{
@@ -345,31 +387,56 @@
   footer{
     max-width: var(--maxw);
     margin: 0 auto;
-    padding-top: 30px;
-    border-top: 1px solid var(--ink);
-    font-family: "IBM Plex Sans", sans-serif;
-    font-size: 12.5px;
+    padding-top: 26px;
+    border-top: 2px solid var(--sun-soft);
+    font-size: 13px;
     color: var(--ink-soft);
   }
+  footer p{ margin: 0 0 12px 0; }
+  footer .ai-note{ font-size: 12.5px; line-height: 1.6; }
+  [data-i18n-es]{ display: none; }   /* the review is in English; the Spanish note is kept for a future toggle */
 
   .backtotop{
     display:inline-block;
-    margin-top: 26px;
-    font-family: "IBM Plex Sans", sans-serif;
-    font-size: 12.5px;
-    color: var(--ink-soft);
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
   }
 
   ::-webkit-scrollbar{ width: 10px; }
   ::-webkit-scrollbar-track{ background: transparent; }
-  ::-webkit-scrollbar-thumb{ background: #c7cdd6; border-radius: 6px; }
+  ::-webkit-scrollbar-thumb{ background: var(--line); border-radius: 6px; }
+
+  @media print{
+    .brandbar, nav.toc{ display: none; }
+    .masthead::after{ display: none; }
+    .shell{ display: block; }
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="brandbar">
+  <div class="bar">
+    <a class="brand" href="./"><img src="assets/img/logo.png" alt="NICU Nutrition Plus logo" width="101" height="96"><span>NICU Nutrition Plus</span></a>
+    <a class="back" href="./#content">&larr; All research summaries</a>
+  </div>
+</div>
+
+<header class="masthead" id="top">
+  <div class="mh">
+    <p class="kicker">Scoping review &middot; PRISMA-ScR</p>
+    <h1 class="title">Hierarchical, ordinal and ranked composite outcomes in clinical trials, and the place of family priorities in neonatal outcome selection</h1>
+    <p class="dek">This review is reported in accordance with PRISMA-ScR (Preferred Reporting Items for Systematic reviews and Meta-Analyses extension for Scoping Reviews).</p>
+  </div>
+</header>
 
 <div class="shell">
 
-  <nav class="toc">
+  <nav class="toc" aria-label="On this page">
     <div class="toc-label">On this page</div>
     <ol>
       <li><a href="#abstract">Abstract</a></li>
@@ -396,13 +463,7 @@
     </div>
   </nav>
 
-  <main>
-    <div class="masthead">
-      <div class="kicker"><span>Scoping Review</span><span class="rule"></span><span>PRISMA-ScR</span></div>
-      <h1 class="title">Hierarchical, ordinal and ranked composite outcomes in clinical trials, and the place of family priorities in neonatal outcome selection</h1>
-      <p class="standard-note">This review is reported in accordance with PRISMA-ScR (Preferred Reporting Items for Systematic reviews and Meta-Analyses extension for Scoping Reviews).</p>
-    </div>
-
+  <main id="main">
     <div class="statline">
       <div class="stat c">
         <span class="num">996</span>
@@ -725,7 +786,9 @@
 
       <footer>
         <p>PRISMA-ScR scoping review &middot; searches executed to August 2026 &middot; 996 records included of 5,476 identified.</p>
-        <a class="backtotop" href="#abstract">&uarr; Back to top</a>
+        <p class="ai-note" data-i18n-en><strong>A note about this section:</strong> This section was created with the support of AI tools to help us work more efficiently. The content and references are reviewed before publication, but AI is not perfect and occasional errors may occur. If you spot an inaccuracy or incorrectly classified reference, please let us know — we'll review it and correct verified errors promptly. Thank you for helping us keep our content accurate and trustworthy.</p>
+        <p class="ai-note" data-i18n-es>Esta sección se ha creado con el apoyo de herramientas de IA para ayudarnos a trabajar de manera más eficiente. El contenido y las referencias se revisan antes de su publicación; sin embargo, la IA no es perfecta y pueden producirse errores ocasionales. Si detecta alguna inexactitud o una referencia clasificada incorrectamente, le rogamos que nos lo comunique: revisaremos la información y corregiremos con prontitud los errores verificados. Gracias por ayudarnos a mantener nuestro contenido preciso y fiable.</p>
+        <a class="backtotop" href="#top">&uarr; Back to top</a>
       </footer>
 
     </div>
@@ -752,7 +815,5 @@
     onScroll();
   })();
 </script>
-<p data-i18n-en><strong>A note about this section:</strong> This section was created with the support of AI tools to help us work more efficiently. The content and references are reviewed before publication, but AI is not perfect and occasional errors may occur. If you spot an inaccuracy or incorrectly classified reference, please let us know — we'll review it and correct verified errors promptly. Thank you for helping us keep our content accurate and trustworthy.</p>
-    <p data-i18n-es>Esta sección se ha creado con el apoyo de herramientas de IA para ayudarnos a trabajar de manera más eficiente. El contenido y las referencias se revisan antes de su publicación; sin embargo, la IA no es perfecta y pueden producirse errores ocasionales. Si detecta alguna inexactitud o una referencia clasificada incorrectamente, le rogamos que nos lo comunique: revisaremos la información y corregiremos con prontitud los errores verificados. Gracias por ayudarnos a mantener nuestro contenido preciso y fiable.</p>
 </body>
 </html>

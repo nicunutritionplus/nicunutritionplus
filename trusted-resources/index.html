@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trusted external resources on neonatal nutrition | NICU Nutrition Plus</title>
+<meta name="description" content="Professional communities, courses, newsletters and educational libraries on preterm and neonatal nutrition, selected by NICU Nutrition Plus and grouped by type of resource.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/research-summary.css">
+<link rel="stylesheet" href="../assets/css/research-summary-brand.css">
+<style>
+/* English / Spanish, following the language chosen on the homepage */
+[data-i18n-es] { display: none; }
+html[lang="es"] [data-i18n-en] { display: none; }
+html[lang="es"] [data-i18n-es] { display: revert; }
+
+.brandbar .bar-right { display: flex; align-items: center; gap: 0.6rem; }
+.lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang-toggle button {
+  font: 700 0.8rem var(--font-ui); border: 0; background: transparent; color: var(--muted);
+  padding: 0.3rem 0.7rem; border-radius: 999px; cursor: pointer;
+}
+.lang-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* Page body lines up with the masthead text */
+.page { max-width: var(--page); margin: 0 auto; padding: 2.4rem 1.5rem 3rem; }
+.page > * { max-width: 880px; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.5rem; padding: 0; list-style: none; }
+.jump a {
+  display: inline-block; font: 600 0.86rem var(--font-ui); text-decoration: none; color: var(--accent-ink);
+  background: var(--accent-tint); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem;
+}
+.jump a:hover { border-color: var(--accent); }
+.jump .count { color: var(--muted); font-weight: 500; }
+
+.res-group { margin-top: 2.6rem; scroll-margin-top: 1rem; }
+.res-group h2 { font-size: 1.45rem; margin-bottom: 0.4rem; }
+.res-group > p { color: var(--muted); font-family: var(--font-ui); font-size: 0.95rem; margin: 0 0 1.1rem; }
+
+.res-card {
+  position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1.2rem 1.4rem 1.25rem; margin: 0 0 1rem;
+}
+.res-card::before {
+  content: ""; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--accent), var(--sun));
+}
+.res-card h3 { font-size: 1.15rem; margin: 0 0 0.15rem; color: var(--ink); }
+.res-card h3 a { color: inherit; text-decoration: none; }
+.res-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.res-card h3 .ext { font-family: var(--font-ui); font-size: 0.85em; color: var(--accent); }
+.res-card .by { font-family: var(--font-ui); font-size: 0.88rem; color: var(--muted); margin: 0 0 0.65rem; }
+.res-card .by .site { color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+.res-card p.desc { margin: 0 0 0.8rem; font-size: 1rem; line-height: 1.6; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.chips li {
+  font: 600 0.76rem var(--font-ui); color: var(--accent-ink); background: var(--accent-tint);
+  border-radius: 999px; padding: 0.22rem 0.65rem;
+}
+.chips li.sponsor { color: var(--ink); background: var(--sun-soft); }
+
+.note {
+  margin-top: 2.6rem; padding: 0.9rem 1.1rem; font: 0.9rem/1.55 var(--font-ui); color: var(--muted);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+}
+.note strong { color: var(--ink); }
+
+@media (max-width: 900px) { .page { padding-inline: 1.25rem; } }
+@media (max-width: 400px) { .brandbar .back .long { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="brandbar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/logo.png" alt="NICU Nutrition Plus logo" width="101" height="96"><span>NICU Nutrition Plus</span></a>
+    <div class="bar-right">
+      <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+        <button type="button" id="btnEN" aria-pressed="true">EN</button>
+        <button type="button" id="btnES" aria-pressed="false">ES</button>
+      </div>
+      <a class="back" href="../#resources"><span data-i18n-en>&larr; <span class="long">Back to </span>Resources</span><span data-i18n-es>&larr; <span class="long">Volver a </span>Recursos</span></a>
+    </div>
+  </div>
+</div>
+
+<header class="masthead" id="top">
+  <div class="wrap">
+    <p class="kicker"><span data-i18n-en>Resources</span><span data-i18n-es>Recursos</span></p>
+    <h1><span data-i18n-en>Trusted external resources</span><span data-i18n-es>Recursos externos de confianza</span></h1>
+    <p class="dek" data-i18n-en>Communities, courses, newsletters and libraries on preterm and neonatal nutrition that we recommend, grouped by type of resource.</p>
+    <p class="dek" data-i18n-es>Comunidades, cursos, boletines y bibliotecas sobre nutrición neonatal y del prematuro que recomendamos, agrupados por tipo de recurso.</p>
+  </div>
+</header>
+
+<main class="page" id="main">
+
+  <nav aria-label="Types of resource">
+    <ul class="jump">
+      <li><a href="#communities"><span data-i18n-en>Professional communities</span><span data-i18n-es>Comunidades profesionales</span> <span class="count">1</span></a></li>
+      <li><a href="#courses"><span data-i18n-en>Courses &amp; continuing education</span><span data-i18n-es>Cursos y educación continua</span> <span class="count">2</span></a></li>
+      <li><a href="#newsletters"><span data-i18n-en>Newsletters &amp; blogs</span><span data-i18n-es>Boletines y blogs</span> <span class="count">1</span></a></li>
+      <li><a href="#libraries"><span data-i18n-en>Educational libraries</span><span data-i18n-es>Bibliotecas educativas</span> <span class="count">1</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="res-group" id="communities">
+    <h2><span data-i18n-en>Professional communities</span><span data-i18n-es>Comunidades profesionales</span></h2>
+    <p data-i18n-en>Where clinicians share practice resources, questions and events.</p>
+    <p data-i18n-es>Espacios donde los profesionales comparten recursos de práctica clínica, preguntas y eventos.</p>
+
+    <article class="res-card">
+      <h3><a href="https://nutritioncare.org/member-central/communities/neonatal-nutrition-community/" target="_blank" rel="noopener">ASPEN Neonatal Nutrition Community <span class="ext" aria-hidden="true">↗</span></a></h3>
+      <p class="by"><span data-i18n-en>American Society for Parenteral and Enteral Nutrition (ASPEN)</span><span data-i18n-es>Sociedad Americana de Nutrición Parenteral y Enteral (ASPEN)</span> · <span class="site">nutritioncare.org</span></p>
+      <p class="desc" data-i18n-en>ASPEN's hub for clinicians who specialize in preterm and neonatal nutrition, built by its Neonatal Dietitian Outreach Project workgroup. It gathers handbooks and clinical decision charts, growth charts, guidance on parenteral nutrition and metabolic bone disease, discharge-planning resources, and neonatal groups and events.</p>
+      <p class="desc" data-i18n-es>El espacio de ASPEN para profesionales especializados en nutrición neonatal y del prematuro, creado por su grupo de trabajo Neonatal Dietitian Outreach Project. Reúne manuales y tablas de apoyo a la decisión clínica, curvas de crecimiento, orientación sobre nutrición parenteral y enfermedad metabólica ósea, recursos para planificar el alta, y grupos y eventos neonatales.</p>
+      <ul class="chips">
+        <li><span data-i18n-en>For clinicians</span><span data-i18n-es>Para profesionales</span></li>
+        <li><span data-i18n-en>In English</span><span data-i18n-es>En inglés</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="res-group" id="courses">
+    <h2><span data-i18n-en>Courses &amp; continuing education</span><span data-i18n-es>Cursos y educación continua</span></h2>
+    <p data-i18n-en>Structured learning, from a full online course to on-demand webinars.</p>
+    <p data-i18n-es>Formación estructurada, desde un curso en línea completo hasta seminarios web a demanda.</p>
+
+    <article class="res-card">
+      <h3><a href="https://www.futurelearn.com/courses/espghan-recommendation-for-enteral-nutrition-in-preterm-infants" target="_blank" rel="noopener">Enteral Nutrition in Preterm Infants: ESPGHAN Recommendations <span class="ext" aria-hidden="true">↗</span></a></h3>
+      <p class="by"><span data-i18n-en>European Society for Paediatric Gastroenterology, Hepatology and Nutrition (ESPGHAN), on FutureLearn</span><span data-i18n-es>Sociedad Europea de Gastroenterología, Hepatología y Nutrición Pediátrica (ESPGHAN), en FutureLearn</span> · <span class="site">futurelearn.com</span></p>
+      <p class="desc" data-i18n-en>An online course built on the ESPGHAN Committee on Nutrition's 2022 position paper on enteral feeding of preterm infants, led by Professor Nicholas Embleton. It covers nutrient intakes, feeding methods, growth assessment, donor milk and breast milk fortification, and parental involvement. Designed for doctors and dietitians in neonatal units, and useful for nurses, pharmacists and students.</p>
+      <p class="desc" data-i18n-es>Un curso en línea basado en el documento de posición de 2022 del Comité de Nutrición de ESPGHAN sobre la alimentación enteral del prematuro, dirigido por el profesor Nicholas Embleton. Trata los aportes de nutrientes, los métodos de alimentación, la valoración del crecimiento, la leche donada y la fortificación de la leche materna, y la participación de los padres. Pensado para médicos y nutricionistas de unidades neonatales, y útil para enfermería, farmacia y estudiantes.</p>
+      <ul class="chips">
+        <li><span data-i18n-en>4 weeks · about 3 hours a week</span><span data-i18n-es>4 semanas · unas 3 horas por semana</span></li>
+        <li><span data-i18n-en>Free to join · optional paid upgrade</span><span data-i18n-es>Inscripción gratuita · mejora de pago opcional</span></li>
+        <li><span data-i18n-en>For clinicians</span><span data-i18n-es>Para profesionales</span></li>
+        <li><span data-i18n-en>In English</span><span data-i18n-es>En inglés</span></li>
+      </ul>
+    </article>
+
+    <article class="res-card">
+      <h3><a href="https://pnce.org" target="_blank" rel="noopener">PNCE <span class="ext" aria-hidden="true">↗</span></a></h3>
+      <p class="by"><span data-i18n-en>Continuing education programs, typically produced by the Annenberg Center for Health Sciences</span><span data-i18n-es>Programas de educación continua, producidos habitualmente por el Annenberg Center for Health Sciences</span> · <span class="site">pnce.org</span></p>
+      <p class="desc" data-i18n-en>A continuing education site on nutrition care for preterm and term infants, toddlers and mothers. It offers on-demand webinars and courses for physicians, nurses and dietitians, including sessions on neonatal nutrition; some carry continuing education credit.</p>
+      <p class="desc" data-i18n-es>Un sitio de educación continua sobre la atención nutricional de recién nacidos prematuros y a término, niños pequeños y madres. Ofrece seminarios web y cursos a demanda para médicos, enfermería y nutricionistas, incluidas sesiones sobre nutrición neonatal; algunos otorgan créditos de educación continua.</p>
+      <ul class="chips">
+        <li><span data-i18n-en>For clinicians</span><span data-i18n-es>Para profesionales</span></li>
+        <li class="sponsor"><span data-i18n-en>Funded by an educational grant from Mead Johnson Nutrition</span><span data-i18n-es>Financiado con una beca educativa de Mead Johnson Nutrition</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="res-group" id="newsletters">
+    <h2><span data-i18n-en>Newsletters &amp; blogs</span><span data-i18n-es>Boletines y blogs</span></h2>
+    <p data-i18n-en>Regular reading on new evidence and practice.</p>
+    <p data-i18n-es>Lectura periódica sobre nueva evidencia y práctica clínica.</p>
+
+    <article class="res-card">
+      <h3><a href="https://neonatalnutrition.substack.com/" target="_blank" rel="noopener">Neonatal Nutrition on Substack <span class="ext" aria-hidden="true">↗</span></a></h3>
+      <p class="by"><span data-i18n-en>Newsletter</span><span data-i18n-es>Boletín</span> · <span class="site">neonatalnutrition.substack.com</span></p>
+      <p class="desc" data-i18n-en>A newsletter dedicated to neonatal nutrition. Read posts online, or subscribe to receive new ones by email.</p>
+      <p class="desc" data-i18n-es>Un boletín dedicado a la nutrición neonatal. Lea las publicaciones en línea o suscríbase para recibir las nuevas por correo electrónico.</p>
+    </article>
+  </section>
+
+  <section class="res-group" id="libraries">
+    <h2><span data-i18n-en>Educational libraries</span><span data-i18n-es>Bibliotecas educativas</span></h2>
+    <p data-i18n-en>Collections of articles and learning materials to browse by topic.</p>
+    <p data-i18n-es>Colecciones de artículos y materiales de aprendizaje para consultar por tema.</p>
+
+    <article class="res-card">
+      <h3><a href="https://www.nestlenutrition-institute.org/nutrition-topic/low-birth-weight?page=1" target="_blank" rel="noopener">Nestlé Nutrition Institute: Low birth weight <span class="ext" aria-hidden="true">↗</span></a></h3>
+      <p class="by">Nestlé Nutrition Institute · <span class="site">nestlenutrition-institute.org</span></p>
+      <p class="desc" data-i18n-en>A topic collection for healthcare professionals on low-birth-weight and preterm infants: articles, publications and other learning materials on clinical risks, human milk and fortification, parenteral and enteral nutrition, and feeding after discharge.</p>
+      <p class="desc" data-i18n-es>Una colección temática para profesionales de la salud sobre recién nacidos de bajo peso y prematuros: artículos, publicaciones y otros materiales de aprendizaje sobre riesgos clínicos, leche materna y fortificación, nutrición parenteral y enteral, y alimentación después del alta.</p>
+      <ul class="chips">
+        <li><span data-i18n-en>For clinicians</span><span data-i18n-es>Para profesionales</span></li>
+        <li class="sponsor"><span data-i18n-en>Run by Nestlé</span><span data-i18n-es>Gestionado por Nestlé</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <p class="note" data-i18n-en><strong>About these links:</strong> these sites are run by other organizations, and their content, access terms and availability can change. Some are produced or funded by infant formula companies; where we know this, we say so. Listing a resource is not an endorsement of any product.</p>
+  <p class="note" data-i18n-es><strong>Sobre estos enlaces:</strong> estos sitios pertenecen a otras organizaciones, y su contenido, condiciones de acceso y disponibilidad pueden cambiar. Algunos están producidos o financiados por empresas de fórmulas infantiles; cuando lo sabemos, lo indicamos. Incluir un recurso no implica respaldar ningún producto.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p data-i18n-en>© 2026 NICU Nutrition Plus, LLC. This page is for education and does not replace individualized medical advice.</p>
+    <p data-i18n-es>© 2026 NICU Nutrition Plus, LLC. Esta página tiene fines educativos y no sustituye la asesoría médica individualizada.</p>
+  </div>
+</footer>
+
+<script>
+  /* Language toggle: shares the homepage's saved choice (nnp-lang). */
+  (function () {
+    var root = document.documentElement;
+    var btnEN = document.getElementById('btnEN');
+    var btnES = document.getElementById('btnES');
+    function setLang(lang) {
+      root.setAttribute('lang', lang);
+      btnEN.setAttribute('aria-pressed', String(lang === 'en'));
+      btnES.setAttribute('aria-pressed', String(lang === 'es'));
+      try { localStorage.setItem('nnp-lang', lang); } catch (e) {}
+    }
+    btnEN.addEventListener('click', function () { setLang('en'); });
+    btnES.addEventListener('click', function () { setLang('es'); });
+    var saved = null;
+    try { saved = localStorage.getItem('nnp-lang'); } catch (e) {}
+    setLang(saved === 'es' ? 'es' : 'en');
+  })();
+</script>
+</body>
+</html>
