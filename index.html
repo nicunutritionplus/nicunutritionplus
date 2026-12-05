@@ -339,7 +339,7 @@
   html[lang="es"] [data-i18n-es] { display: revert; }
   /* ============ STAY IN TOUCH (contact details form → Google Sheet) ============ */
   .signup {
-    margin-top: clamp(2.5rem, 5vw, 3.5rem); background: var(--card); border: 1px solid var(--border);
+    margin-bottom: clamp(1.5rem, 3vw, 2rem); background: var(--card); border: 1px solid var(--border);
     border-radius: 20px; overflow: hidden;
   }
   .signup .tag-strip { height: 6px; background: linear-gradient(90deg, var(--plum), var(--sun)); }
@@ -532,83 +532,6 @@
          </div>
       <p class="ai-disclosure" data-i18n-en>A note about this section: created with the support of AI tools to help us work more efficiently. Content and references are reviewed before publication, but the process isn't perfect and occasional errors may occur. If you spot an inaccuracy or a misclassified reference, please let us know — we'll review it and correct verified errors promptly. Thank you for helping us keep our content accurate and trustworthy.</p>
     <p class="ai-disclosure" data-i18n-es>Nota sobre esta sección: creada con el apoyo de herramientas de IA para ayudarnos a trabajar de manera más eficiente. El contenido y las referencias se revisan antes de su publicación, pero el proceso no es perfecto y pueden producirse errores ocasionales. Si detecta alguna inexactitud o una referencia clasificada incorrectamente, le rogamos que nos lo comunique: revisaremos la información y corregiremos con prontitud los errores verificados. Gracias por ayudarnos a mantener nuestro contenido preciso y fiable.</p>
-      <!-- STAY IN TOUCH: contact details form. Each submission becomes a row in a Google Sheet through a
-           Google Apps Script web app. Put the web app URL in data-endpoint below (setup: contact-form/Code.gs). -->
-      <div class="signup" id="newsletter">
-        <div class="tag-strip"></div>
-        <div class="signup-inner">
-          <div class="signup-intro">
-            <p class="eyebrow" data-i18n-en>Stay in touch</p><p class="eyebrow" data-i18n-es>Manténgase en contacto</p>
-            <h3 data-i18n-en>Share your contact details</h3>
-            <h3 data-i18n-es>Comparta sus datos de contacto</h3>
-            <p data-i18n-en>Leave your details to stay in touch with NICU Nutrition Plus. Tick the box if you'd like an email when we publish new research summaries and trial updates on preterm and neonatal nutrition.</p>
-            <p data-i18n-es>Déjenos sus datos para mantenerse en contacto con NICU Nutrition Plus. Marque la casilla si desea recibir un correo cuando publiquemos nuevos resúmenes de investigación y actualizaciones de ensayos sobre nutrición neonatal y del prematuro.</p>
-            <p class="signup-note" data-i18n-en><strong>Your privacy:</strong> we use these details only to contact you about NICU Nutrition Plus and never share or sell them. To have them removed, email <a href="mailto:nicunutritionplus@gmail.com">nicunutritionplus@gmail.com</a>.</p>
-            <p class="signup-note" data-i18n-es><strong>Su privacidad:</strong> usamos estos datos solo para comunicarnos con usted sobre NICU Nutrition Plus y nunca los compartimos ni los vendemos. Para eliminarlos, escriba a <a href="mailto:nicunutritionplus@gmail.com">nicunutritionplus@gmail.com</a>.</p>
-          </div>
-          <div class="contact-form-wrap">
-            <div class="form-status form-status-ok" id="contact-success" role="status" tabindex="-1" hidden>
-              <span data-i18n-en>Thank you! We've received your details.</span><span data-i18n-es>¡Gracias! Hemos recibido sus datos.</span>
-            </div>
-            <form id="contact-form" class="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyoOD96XnMSBOCp8oQDky5QMBuy5CBvY7IEQAAKZ5dCwmGtORf4fKlNPx5kl1xfc6ia/exec" novalidate>
-              <div class="field">
-                <label for="cf-name"><span data-i18n-en>Name</span><span data-i18n-es>Nombre</span></label>
-                <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="200" required aria-describedby="cf-name-err">
-                <p class="field-error" id="cf-name-err" hidden><span data-i18n-en>Please enter your name.</span><span data-i18n-es>Escriba su nombre.</span></p>
-              </div>
-              <div class="field">
-                <label for="cf-email"><span data-i18n-en>Email address</span><span data-i18n-es>Correo electrónico</span></label>
-                <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="name@example.com" required aria-describedby="cf-email-err">
-                <p class="field-error" id="cf-email-err" hidden><span data-i18n-en>Please enter a valid email address.</span><span data-i18n-es>Escriba un correo electrónico válido.</span></p>
-              </div>
-              <div class="field">
-                <label for="cf-institution"><span data-i18n-en>Institution</span><span data-i18n-es>Institución</span> <span class="optional"><span data-i18n-en>(optional)</span><span data-i18n-es>(opcional)</span></span></label>
-                <input id="cf-institution" name="institution" type="text" autocomplete="organization" maxlength="200">
-              </div>
-              <div class="field">
-                <label for="cf-role"><span data-i18n-en>Role</span><span data-i18n-es>Función</span> <span class="optional"><span data-i18n-en>(optional)</span><span data-i18n-es>(opcional)</span></span></label>
-                <div class="select-wrap">
-                  <select id="cf-role" name="role">
-                    <option value="" data-en="Select one" data-es="Seleccione una opción">Select one</option>
-                    <option value="Neonatologist" data-en="Neonatologist" data-es="Neonatólogo/a">Neonatologist</option>
-                    <option value="Pediatrician" data-en="Pediatrician" data-es="Pediatra">Pediatrician</option>
-                    <option value="Dietitian or nutritionist" data-en="Dietitian or nutritionist" data-es="Nutricionista o dietista">Dietitian or nutritionist</option>
-                    <option value="Nurse or nurse practitioner" data-en="Nurse or nurse practitioner" data-es="Enfermero/a">Nurse or nurse practitioner</option>
-                    <option value="Pharmacist" data-en="Pharmacist" data-es="Farmacéutico/a">Pharmacist</option>
-                    <option value="Researcher" data-en="Researcher" data-es="Investigador/a">Researcher</option>
-                    <option value="Resident or fellow" data-en="Resident or fellow" data-es="Residente o fellow">Resident or fellow</option>
-                    <option value="Parent or family member" data-en="Parent or family member" data-es="Madre, padre o familiar">Parent or family member</option>
-                    <option value="Industry" data-en="Industry" data-es="Industria">Industry</option>
-                    <option value="Other" data-en="Other" data-es="Otro">Other</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field field-wide">
-                <label for="cf-message"><span data-i18n-en>Message</span><span data-i18n-es>Mensaje</span> <span class="optional"><span data-i18n-en>(optional)</span><span data-i18n-es>(opcional)</span></span></label>
-                <textarea id="cf-message" name="message" rows="4" maxlength="2000"></textarea>
-              </div>
-              <label class="check field-wide">
-                <input type="checkbox" name="updates" value="yes">
-                <span><span data-i18n-en>Email me when new research summaries are published.</span><span data-i18n-es>Envíenme un correo cuando se publiquen nuevos resúmenes de investigación.</span></span>
-              </label>
-              <div class="hp" aria-hidden="true">
-                <label for="cf-website">Website</label>
-                <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <div class="field-wide">
-                <button type="submit" class="form-submit">
-                  <span class="label-idle"><span data-i18n-en>Send</span><span data-i18n-es>Enviar</span></span>
-                  <span class="label-busy" hidden><span data-i18n-en>Sending…</span><span data-i18n-es>Enviando…</span></span>
-                </button>
-              </div>
-              <div class="form-status form-status-error field-wide" id="contact-error" role="alert" hidden>
-                <span data-i18n-en>Sorry, your details could not be sent. Please try again, or email us at <a href="mailto:nicunutritionplus@gmail.com">nicunutritionplus@gmail.com</a>.</span>
-                <span data-i18n-es>Lo sentimos, no se pudieron enviar sus datos. Inténtelo de nuevo o escríbanos a <a href="mailto:nicunutritionplus@gmail.com">nicunutritionplus@gmail.com</a>.</span>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -834,6 +757,83 @@
   <!-- CONTACT -->
   <section id="contact">
     <div class="wrap">
+      <!-- STAY IN TOUCH: contact details form. Each submission becomes a row in a Google Sheet through a
+           Google Apps Script web app. Put the web app URL in data-endpoint below (setup: contact-form/Code.gs). -->
+      <div class="signup" id="newsletter">
+        <div class="tag-strip"></div>
+        <div class="signup-inner">
+          <div class="signup-intro">
+            <p class="eyebrow" data-i18n-en>Stay in touch</p><p class="eyebrow" data-i18n-es>Manténgase en contacto</p>
+            <h3 data-i18n-en>Share your contact details</h3>
+            <h3 data-i18n-es>Comparta sus datos de contacto</h3>
+            <p data-i18n-en>Leave your details to stay in touch with NICU Nutrition Plus. Tick the box if you'd like an email when we publish new research summaries and trial updates on preterm and neonatal nutrition.</p>
+            <p data-i18n-es>Déjenos sus datos para mantenerse en contacto con NICU Nutrition Plus. Marque la casilla si desea recibir un correo cuando publiquemos nuevos resúmenes de investigación y actualizaciones de ensayos sobre nutrición neonatal y del prematuro.</p>
+            <p class="signup-note" data-i18n-en><strong>Your privacy:</strong> we use these details only to contact you about NICU Nutrition Plus and never share or sell them. To have them removed, email <a href="mailto:nicunutritionplus@gmail.com">nicunutritionplus@gmail.com</a>.</p>
+            <p class="signup-note" data-i18n-es><strong>Su privacidad:</strong> usamos estos datos solo para comunicarnos con usted sobre NICU Nutrition Plus y nunca los compartimos ni los vendemos. Para eliminarlos, escriba a <a href="mailto:nicunutritionplus@gmail.com">nicunutritionplus@gmail.com</a>.</p>
+          </div>
+          <div class="contact-form-wrap">
+            <div class="form-status form-status-ok" id="contact-success" role="status" tabindex="-1" hidden>
+              <span data-i18n-en>Thank you! We've received your details.</span><span data-i18n-es>¡Gracias! Hemos recibido sus datos.</span>
+            </div>
+            <form id="contact-form" class="contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbyoOD96XnMSBOCp8oQDky5QMBuy5CBvY7IEQAAKZ5dCwmGtORf4fKlNPx5kl1xfc6ia/exec" novalidate>
+              <div class="field">
+                <label for="cf-name"><span data-i18n-en>Name</span><span data-i18n-es>Nombre</span></label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="200" required aria-describedby="cf-name-err">
+                <p class="field-error" id="cf-name-err" hidden><span data-i18n-en>Please enter your name.</span><span data-i18n-es>Escriba su nombre.</span></p>
+              </div>
+              <div class="field">
+                <label for="cf-email"><span data-i18n-en>Email address</span><span data-i18n-es>Correo electrónico</span></label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="name@example.com" required aria-describedby="cf-email-err">
+                <p class="field-error" id="cf-email-err" hidden><span data-i18n-en>Please enter a valid email address.</span><span data-i18n-es>Escriba un correo electrónico válido.</span></p>
+              </div>
+              <div class="field">
+                <label for="cf-institution"><span data-i18n-en>Institution</span><span data-i18n-es>Institución</span> <span class="optional"><span data-i18n-en>(optional)</span><span data-i18n-es>(opcional)</span></span></label>
+                <input id="cf-institution" name="institution" type="text" autocomplete="organization" maxlength="200">
+              </div>
+              <div class="field">
+                <label for="cf-role"><span data-i18n-en>Role</span><span data-i18n-es>Función</span> <span class="optional"><span data-i18n-en>(optional)</span><span data-i18n-es>(opcional)</span></span></label>
+                <div class="select-wrap">
+                  <select id="cf-role" name="role">
+                    <option value="" data-en="Select one" data-es="Seleccione una opción">Select one</option>
+                    <option value="Neonatologist" data-en="Neonatologist" data-es="Neonatólogo/a">Neonatologist</option>
+                    <option value="Pediatrician" data-en="Pediatrician" data-es="Pediatra">Pediatrician</option>
+                    <option value="Dietitian or nutritionist" data-en="Dietitian or nutritionist" data-es="Nutricionista o dietista">Dietitian or nutritionist</option>
+                    <option value="Nurse or nurse practitioner" data-en="Nurse or nurse practitioner" data-es="Enfermero/a">Nurse or nurse practitioner</option>
+                    <option value="Pharmacist" data-en="Pharmacist" data-es="Farmacéutico/a">Pharmacist</option>
+                    <option value="Researcher" data-en="Researcher" data-es="Investigador/a">Researcher</option>
+                    <option value="Resident or fellow" data-en="Resident or fellow" data-es="Residente o fellow">Resident or fellow</option>
+                    <option value="Parent or family member" data-en="Parent or family member" data-es="Madre, padre o familiar">Parent or family member</option>
+                    <option value="Industry" data-en="Industry" data-es="Industria">Industry</option>
+                    <option value="Other" data-en="Other" data-es="Otro">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field field-wide">
+                <label for="cf-message"><span data-i18n-en>Message</span><span data-i18n-es>Mensaje</span> <span class="optional"><span data-i18n-en>(optional)</span><span data-i18n-es>(opcional)</span></span></label>
+                <textarea id="cf-message" name="message" rows="4" maxlength="2000"></textarea>
+              </div>
+              <label class="check field-wide">
+                <input type="checkbox" name="updates" value="yes">
+                <span><span data-i18n-en>Email me when new research summaries are published.</span><span data-i18n-es>Envíenme un correo cuando se publiquen nuevos resúmenes de investigación.</span></span>
+              </label>
+              <div class="hp" aria-hidden="true">
+                <label for="cf-website">Website</label>
+                <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="field-wide">
+                <button type="submit" class="form-submit">
+                  <span class="label-idle"><span data-i18n-en>Send</span><span data-i18n-es>Enviar</span></span>
+                  <span class="label-busy" hidden><span data-i18n-en>Sending…</span><span data-i18n-es>Enviando…</span></span>
+                </button>
+              </div>
+              <div class="form-status form-status-error field-wide" id="contact-error" role="alert" hidden>
+                <span data-i18n-en>Sorry, your details could not be sent. Please try again, or email us at <a href="mailto:nicunutritionplus@gmail.com">nicunutritionplus@gmail.com</a>.</span>
+                <span data-i18n-es>Lo sentimos, no se pudieron enviar sus datos. Inténtelo de nuevo o escríbanos a <a href="mailto:nicunutritionplus@gmail.com">nicunutritionplus@gmail.com</a>.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
       <div class="contact-band">
         <div>
           <h2 data-i18n-en>Let's talk</h2><h2 data-i18n-es>Hablemos</h2>
