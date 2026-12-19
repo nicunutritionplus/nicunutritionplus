@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
-  NICU Nutrition Plus website-update email (English). Spanish version: website-update-es.html.
-  To send it from Gmail: open this file in a browser, select everything (Ctrl/Cmd+A), copy, and paste
-  into a new Gmail message. Put your own address in To and subscribers in Bcc, so they don't see each other.
-  Update the kicker (month), the featured summary and the "Also new" items for each new email.
+  NICU Nutrition Plus website-update email (English). Other language: website-update-es.html.
+  Sent from the Google Sheet: make a Gmail draft with this design (keep the footer), then use the sheet's
+  Newsletter menu (contact-form/Newsletter.gs). {{Name}} becomes each subscriber's name.
+  For each new email, update the kicker (month), the featured summary and the list of other updates.
 -->
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -40,7 +40,7 @@
 
 <!-- Body -->
 <tr><td style="padding:28px 28px 8px;">
-<p style="margin:0 0 6px;font-family:Figtree, Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;color:#241633;">Hello,</p>
+<p style="margin:0 0 6px;font-family:Figtree, Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;color:#241633;">Hello {{Name}},</p>
 <p style="margin:0 0 22px;font-family:Figtree, Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;color:#241633;">Here’s what we’ve added to the website this month.</p>
 
 <!-- Featured summary -->
@@ -79,7 +79,8 @@
 <tr><td align="center" style="padding:20px 20px 8px;font-family:Figtree, Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;color:#5B4E70;">
 <p style="margin:0 0 10px;">You’re receiving this email because you signed up for research summary emails at nicunutritionplus.com. To stop receiving them, reply with “unsubscribe”.</p>
 <p style="margin:0 0 10px;">Research summaries on our website are created with the support of AI tools and reviewed before publication. This email is for education and does not replace individualized medical advice.</p>
-<p style="margin:0;">© 2026 NICU Nutrition Plus, LLC · <a href="https://www.nicunutritionplus.com/" target="_blank" style="color:#5B2E8C;text-decoration:underline;">nicunutritionplus.com</a></p>
+<p style="margin:0 0 4px;">© 2026 NICU Nutrition Plus, LLC · 2121 1st Ave N, Ste A, Birmingham, AL 35203-4201</p>
+<p style="margin:0;"><a href="https://www.nicunutritionplus.com/" target="_blank" style="color:#5B2E8C;text-decoration:underline;">nicunutritionplus.com</a></p>
 </td></tr>
 </table>
 
