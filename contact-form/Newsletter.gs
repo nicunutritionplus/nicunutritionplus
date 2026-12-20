@@ -117,7 +117,7 @@ function nlFindDrafts_() {
   var newest = {};
   GmailApp.getDrafts().forEach(function (d) {
     var message = d.getMessage();
-    var text = message.getPlainBody();
+    var text = nlFlatText_(message.getPlainBody() + ' ' + message.getBody().replace(/<[^>]*>/g, ' '));
     ['en', 'es'].forEach(function (lang) {
       if (text.indexOf(NL_MARKERS[lang]) === -1) return;
       if (newest[lang] && newest[lang].getDate() >= message.getDate()) return;
@@ -131,9 +131,23 @@ function nlFindDrafts_() {
   return drafts;
 }
 
+// Lowercase text with single spaces, so a sentence that Gmail split across lines is still found.
+function nlFlatText_(s) {
+  return s.replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').toLowerCase();
+}
+
+// Gmail can store links as https://www.google.com/url?q=REAL_LINK&...; once that wrapper expires,
+// readers see a redirect warning page. This puts the real link back.
+function nlUnwrapLinks_(s) {
+  return s.replace(/https?:\/\/www\.google\.com\/url\?q=([^&"'\s<>]+)(?:(?:&amp;|&)(?:source|ust|usg|sa)=[\w-]*)*/gi,
+    function (m, target) {
+      try { return decodeURIComponent(target); } catch (err) { return target; }
+    });
+}
+
 // Turns a draft into what sendEmail needs, keeping its pictures (such as the logo) in place.
 function nlTemplate_(message) {
-  var html = message.getBody();
+  var html = nlUnwrapLinks_(message.getBody());
   var images = message.getAttachments({ includeInlineImages: true, includeAttachments: false });
   var keys = {}, inlineImages = {}, n = 0;
   html = html.replace(/(<img\b[^>]*?\bsrc=["'])cid:([^"']+)(["'][^>]*>)/gi, function (tag, before, cid, after) {
@@ -150,7 +164,7 @@ function nlTemplate_(message) {
   return {
     subject: message.getSubject(),
     html: html,
-    text: message.getPlainBody(),
+    text: nlUnwrapLinks_(message.getPlainBody()),
     inlineImages: inlineImages,
     attachments: message.getAttachments({ includeInlineImages: false, includeAttachments: true })
   };
@@ -238,5 +252,6 @@ function nlPeople_(n) { return n + (n === 1 ? ' person' : ' people'); }
 
 function nlNoDraftMessage_() {
   return 'No English update draft was found in Gmail.\n\nCreate a draft from your template and keep its footer ' +
-    '(the sentence "...you signed up for research summary emails..."), then try again.';
+    '(the sentence "...you signed up for research summary emails..."), then try again. A draft that was sent ' +
+    '(even to yourself) is no longer a draft: to preview, use "Send a test to myself" instead.';
 }
