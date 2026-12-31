@@ -1,4 +1,6 @@
 // NICU Nutrition Plus contact form: adds each website submission as a row on the "Contacts" tab.
+// It also receives the nicunutrition.com contact form, which is saved in its own Google Sheet so
+// that those people are never part of the newsletter list.
 //
 // SETUP (once): in your Google Sheet open Extensions > Apps Script, delete everything there,
 // paste this whole file, and Save. Then Deploy > New deployment > gear icon > Web app,
@@ -11,6 +13,9 @@
 
 var SHEET_NAME = 'Contacts';
 var HEADERS = ['Submitted', 'Name', 'Email', 'Institution', 'Role', 'Message', 'Research summary emails', 'Language'];
+// The nicunutrition.com sheet: the long code in its web address, between /d/ and /edit.
+var NICU_SHEET_ID = '10oJEoVEhffwgyKFRZr8MBGtniyNnz5NPfC3ltcLhXdU';
+var NICU_HEADERS = ['Submitted', 'Name', 'Email', 'Message'];
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function doPost(e) {
@@ -25,6 +30,13 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
+    if (p.institution === 'nicunutrition.com') {
+      var nicuSheet = SpreadsheetApp.openById(NICU_SHEET_ID).getSheets()[0];
+      if (nicuSheet.getLastRow() === 0) nicuSheet.appendRow(NICU_HEADERS);
+      nicuSheet.appendRow([new Date(), name, email, clean(p.message, 2000)]);
+      notifyNicu(name, email, clean(p.message, 2000));
+      return json({ ok: true });
+    }
     getSheet().appendRow([
       new Date(),
       name,
@@ -41,9 +53,19 @@ function doPost(e) {
   return json({ ok: true });
 }
 
+// Emails the owner about a nicunutrition.com message. It is already saved, so a failed alert is only logged.
+function notifyNicu(name, email, message) {
+  try {
+    GmailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'New message from nicunutrition.com',
+      'Name: ' + name + '\nEmail: ' + email + '\n\n' + message, { replyTo: email });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
 // Opening the web app URL in a browser shows this, which confirms the deployment works.
 function doGet() {
-  return json({ ok: true, service: 'NICU Nutrition Plus contact form' });
+  return json({ ok: true, service: 'NICU Nutrition Plus contact form', version: 2 });
 }
 
 function getSheet() {
